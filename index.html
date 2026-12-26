@@ -34,7 +34,7 @@
     }
     .safe-header { padding-top: max(env(safe-area-inset-top), 6px); }
     .safe-bottom-nav { padding-bottom: max(env(safe-area-inset-bottom), 8px); }
-    .main-pad-bottom { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    .main-pad-bottom { padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important; }
     .tab-active { background-color: #10b981; color: #ffffff; }
     .bottom-tab-active { color: #10b981 !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -96,7 +96,7 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3.5 py-3.5 main-pad-bottom space-y-4">
+  <main class="max-w-5xl mx-auto px-3.5 pt-3.5 main-pad-bottom space-y-4">
 
     <!-- ================= TAB 1: DAILY ================= -->
     <section id="tab-routine" class="tab-panel fade-in space-y-4">
