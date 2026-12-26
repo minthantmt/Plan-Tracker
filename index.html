@@ -107,9 +107,9 @@
           <p class="text-[11px] text-emerald-600 dark:text-emerald-400" id="daily-kpi-tasks-sub">10 left</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/70 p-3">
-          <p class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">ဆေးလိပ်ဖြတ်ရက်</p>
-          <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400"><span id="daily-kpi-smoke">0</span><span class="text-xs font-medium text-slate-400"> ရက်</span></p>
-          <p class="text-[11px] text-slate-500" id="daily-kpi-smoke-streak">Streak: 0 ရက်</p>
+          <p class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Smoke-Free Days</p>
+          <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400"><span id="daily-kpi-smoke">0</span><span class="text-xs font-medium text-slate-400"> days</span></p>
+          <p class="text-[11px] text-slate-500" id="daily-kpi-smoke-streak">Streak: 0 days</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
           <p class="text-[10px] font-semibold uppercase text-slate-500">Water</p>
@@ -139,8 +139,8 @@
 
           <!-- 1-Line Daily Note -->
           <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
-            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">ဒီနေ့ မှတ်စုတို (1-Line Note)</label>
-            <input type="text" id="daily-note-input" placeholder="ဥပမာ - ဒီနေ့ ပင်ပန်းပေမယ့် ဆော့ဖြစ်တယ်..."
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Daily Note (1-Line)</label>
+            <input type="text" id="daily-note-input" placeholder="e.g. Tired today, still completed my workout..."
               class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
         </div>
@@ -149,16 +149,16 @@
           <!-- Smoke-Free ONLY Card with Best Streak & Milestone Badges -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/70 p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-emerald-700 dark:text-emerald-400">ဆေးလိပ်ဖြတ်ထားတဲ့ရက်</h3>
-              <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400" id="smoke-best-streak">Best: 0 ရက်</span>
+              <h3 class="text-sm font-semibold text-emerald-700 dark:text-emerald-400">Smoke-Free Tracker</h3>
+              <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400" id="smoke-best-streak">Best: 0 days</span>
             </div>
             <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 p-3 text-center">
-              <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400"><span id="card-smoke-total">0</span> ရက်</p>
-              <p class="text-xs text-emerald-700/80 dark:text-emerald-300/80" id="card-smoke-streak">ဆက်တိုက်: 0 ရက်</p>
+              <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400"><span id="card-smoke-total">0</span> days</p>
+              <p class="text-xs text-emerald-700/80 dark:text-emerald-300/80" id="card-smoke-streak">Streak: 0 days</p>
             </div>
             <div id="smoke-milestones" class="flex flex-wrap gap-1 justify-center"></div>
             <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 cursor-pointer border border-transparent hover:border-emerald-400">
-              <span class="text-xs font-medium">ဒီနေ့ ဆေးလိပ် လုံးဝမသောက်ဖြစ်ဘူး ✓</span>
+              <span class="text-xs font-medium">Smoke-free today ✓</span>
               <input type="checkbox" id="toggle-smoke" class="w-4 h-4 accent-emerald-500 rounded shrink-0" />
             </label>
           </div>
@@ -166,7 +166,7 @@
           <!-- Sleep 11 PM - 7 AM Toggle -->
           <label class="flex items-center justify-between gap-2 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">
             <div>
-              <p class="text-xs font-semibold">အိပ်ချိန်မှန် (11 PM – 7 AM)</p>
+              <p class="text-xs font-semibold">Sleep Window (11 PM – 7 AM)</p>
               <p class="text-[10px] text-slate-500">8 hrs sleep for muscle &amp; weight gain</p>
             </div>
             <input type="checkbox" id="toggle-sleep" class="w-4 h-4 accent-indigo-500 rounded shrink-0" />
@@ -174,7 +174,7 @@
 
           <!-- Water -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-            <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold">Water (ရေ)</span><span class="text-sky-600 dark:text-sky-400 font-semibold" id="water-label">0.0 / 2.0 L</span></div>
+            <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold">Water</span><span class="text-sky-600 dark:text-sky-400 font-semibold" id="water-label">0.0 / 2.0 L</span></div>
             <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-2.5"><div id="water-bar" class="h-full bg-sky-500 rounded-full transition-all" style="width:0%"></div></div>
             <div class="grid grid-cols-3 gap-1.5">
               <button type="button" data-water="0.25" class="water-btn py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-semibold">+0.25</button>
@@ -185,7 +185,7 @@
 
           <!-- Meditate -->
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-            <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold">Meditate (တရားထိုင်)</span><span class="text-slate-500" id="med-quarter-label">Q1: 30m</span></div>
+            <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold">Meditate</span><span class="text-slate-500" id="med-quarter-label">Q1: 30m</span></div>
             <div class="flex items-center gap-2">
               <input type="number" id="meditate-input" min="0" max="180" step="5" value="0" class="w-20 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" />
               <span class="text-xs text-slate-500">min</span>
@@ -310,8 +310,8 @@
           <p class="text-[11px] text-slate-500" id="rev-kpi-achieved">0 / 8 Achieved</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/60 p-3">
-          <p class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">ဆေးလိပ်ဖြတ်ရက်</p>
-          <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400" id="rev-kpi-smoke">0 ရက်</p>
+          <p class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Smoke-Free Days</p>
+          <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400" id="rev-kpi-smoke">0 days</p>
           <p class="text-[11px] text-slate-500" id="rev-kpi-starget">0%</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
@@ -893,10 +893,10 @@
         document.getElementById('daily-kpi-tasks').textContent = doneCount;
         document.getElementById('daily-kpi-tasks-sub').textContent = left === 0 ? 'All done!' : `${left} left`;
         document.getElementById('daily-kpi-smoke').textContent = smoke.total;
-        document.getElementById('daily-kpi-smoke-streak').textContent = `Streak: ${smoke.streak} ရက်`;
+        document.getElementById('daily-kpi-smoke-streak').textContent = `Streak: ${smoke.streak} days`;
         document.getElementById('card-smoke-total').textContent = smoke.total;
-        document.getElementById('card-smoke-streak').textContent = `ဆက်တိုက်: ${smoke.streak} ရက်`;
-        document.getElementById('smoke-best-streak').textContent = `Best: ${smoke.best} ရက်`;
+        document.getElementById('card-smoke-streak').textContent = `Streak: ${smoke.streak} days`;
+        document.getElementById('smoke-best-streak').textContent = `Best: ${smoke.best} days`;
 
         // Milestone badges
         const msC = document.getElementById('smoke-milestones'); msC.innerHTML = '';
@@ -1082,7 +1082,7 @@
 
         return [
           { key: 'weight', title: 'Weight Target', pct: pct(Math.max(0, latestW - 110), wT - 110), sub: `${latestW.toFixed(1)} / ${wT} lb`, status: statusFromPct(pct(Math.max(0, latestW - 110), wT - 110)), auto: true },
-          { key: 'smoke', title: 'ဆေးလိပ်ဖြတ်ရက်', pct: pct(smoke.total, sT), sub: `${smoke.total} / ${sT} ရက်`, status: statusFromPct(pct(smoke.total, sT)), auto: true },
+          { key: 'smoke', title: 'Smoke-Free Days', pct: pct(smoke.total, sT), sub: `${smoke.total} / ${sT} days`, status: statusFromPct(pct(smoke.total, sT)), auto: true },
           { key: 'workout', title: 'Workout Overall', pct: wo.pct, sub: `${wo.days} / ${sT} days`, status: statusFromPct(wo.pct), auto: true },
           { key: 'med', title: `Meditate (${medT}m)`, pct: pct(medDays, sT), sub: `${medDays} / ${sT} days`, status: statusFromPct(pct(medDays, sT)), auto: true },
           { key: 'sleep', title: 'Sleep (11–7)', pct: pct(sleepDays, sT), sub: `${sleepDays} / ${sT} days`, status: statusFromPct(pct(sleepDays, sT)), auto: true },
@@ -1110,7 +1110,7 @@
 
         document.getElementById('rev-kpi-pct').textContent = `${avgPct}%`;
         document.getElementById('rev-kpi-achieved').textContent = `${achieved} / ${goals.length} Achieved`;
-        document.getElementById('rev-kpi-smoke').textContent = `${smoke.total} ရက်`;
+        document.getElementById('rev-kpi-smoke').textContent = `${smoke.total} days`;
         document.getElementById('rev-kpi-starget').textContent = `${Math.min(100, Math.round((smoke.total / sT) * 100))}% (${smoke.total}/${sT})`;
         document.getElementById('rev-kpi-weight').textContent = `${(state.weightHistory[state.weightHistory.length - 1]?.weight || 110).toFixed(1)} lb`;
         document.getElementById('rev-kpi-wtarget').textContent = `Target: ${wT} lb`;
@@ -1442,7 +1442,7 @@
       document.getElementById('m-date-today').addEventListener('click', () => onDateChange(todayMMT()));
 
       document.getElementById('mark-all-tasks').addEventListener('click', () => { const l = getDayLog(state.activeDate); ROUTINE_TASKS.forEach(t => { l.tasks[t.id] = true; }); l.smokeFree = true; saveState(); renderAll(); showToast('All 10 checked!'); });
-      document.getElementById('toggle-smoke').addEventListener('change', e => { const l = getDayLog(state.activeDate); l.smokeFree = e.target.checked; if (e.target.checked) l.tasks['t10'] = true; saveState(); renderAll(); if (e.target.checked) showToast('+1 ဆေးလိပ်မသောက်တဲ့ရက် 💪'); });
+      document.getElementById('toggle-smoke').addEventListener('change', e => { const l = getDayLog(state.activeDate); l.smokeFree = e.target.checked; if (e.target.checked) l.tasks['t10'] = true; saveState(); renderAll(); if (e.target.checked) showToast('+1 Smoke-Free Day 💪'); });
       document.getElementById('toggle-sleep').addEventListener('change', e => { getDayLog(state.activeDate).sleepGood = e.target.checked; saveState(); renderAll(); });
       document.getElementById('daily-note-input').addEventListener('input', e => { getDayLog(state.activeDate).note = e.target.value; saveState(); });
       document.querySelectorAll('.water-btn').forEach(b => b.addEventListener('click', () => { const l = getDayLog(state.activeDate); l.water = Math.min(5, Number((l.water + parseFloat(b.dataset.water)).toFixed(2))); if (l.water >= 2) { l.tasks['t1'] = true; l.tasks['t7'] = true; } saveState(); renderAll(); }));
