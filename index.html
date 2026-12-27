@@ -78,7 +78,7 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="toggle-demo-btn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hidden sm:inline-block">Sample</button>
-        <button id="open-backup-modal" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300">Backup</button>
+        <button id="open-backup-modal" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Backup &amp; Restore</button>
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
           <span id="theme-icon">☀️</span>
         </button>
@@ -97,6 +97,17 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-3.5 pt-3.5 main-pad-bottom space-y-4">
+    <!-- Month-End Backup Banner (auto-shows on last day of month if not backed up today) -->
+    <div id="month-end-backup-banner" class="hidden flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+        <p class="text-xs font-medium text-amber-900 dark:text-amber-200 truncate">Month-end backup due <span class="text-amber-700/80 dark:text-amber-300/80 hidden sm:inline">— save your JSON copy</span></p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="banner-backup-now-btn" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold">Backup Now</button>
+        <button type="button" id="banner-backup-dismiss-btn" aria-label="Dismiss" class="px-1.5 py-1 text-amber-700 dark:text-amber-300 hover:text-amber-900 text-sm font-bold leading-none">&times;</button>
+      </div>
+    </div>
 
     <!-- ================= TAB 1: DAILY ================= -->
     <section id="tab-routine" class="tab-panel fade-in space-y-4">
@@ -572,13 +583,14 @@
   <!-- Backup Modal -->
   <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
-      <div class="flex justify-between items-center"><h3 class="text-base font-bold">Backup &amp; Export</h3><button type="button" id="close-backup-modal" class="text-slate-400 text-lg font-bold">&times;</button></div>
+      <div class="flex justify-between items-center"><h3 class="text-base font-bold">Backup &amp; Restore</h3><button type="button" id="close-backup-modal" class="text-slate-400 text-lg font-bold">&times;</button></div>
       <p class="text-xs text-slate-500" id="backup-modal-last">Last backup: Never</p>
       <button type="button" id="export-json-btn" class="w-full py-2 rounded-lg bg-emerald-500 text-white text-sm font-semibold">Download JSON Backup</button>
       <label class="block w-full py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-center text-sm font-medium cursor-pointer">
-        Import JSON Backup
+        Restore from JSON Backup
         <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
       </label>
+      <p class="text-[11px] text-slate-500 text-center">Keeps existing data and adds missing days &amp; entries.</p>
     </div>
   </div>
 
@@ -777,6 +789,10 @@
         showToast._t = setTimeout(() => { el.classList.add('hidden'); undoFn = null; }, onUndo ? 5000 : 2200);
       }
 
+      function isLastDayOfMonthMMT(dateStr) {
+        return shiftDateMMT(dateStr, 1).slice(8, 10) === '01';
+      }
+
       function updateBackupHint() {
         const h = document.getElementById('backup-status-hint');
         const m = document.getElementById('backup-modal-last');
@@ -786,6 +802,13 @@
         } else {
           h.textContent = `MMT · Backup ${state.lastBackupDate}`;
           m.textContent = `Last backup: ${state.lastBackupDate}`;
+        }
+        const banner = document.getElementById('month-end-backup-banner');
+        if (banner) {
+          const today = todayMMT();
+          const dismissed = sessionStorage.getItem('backupBannerDismissed') === today;
+          const show = isLastDayOfMonthMMT(today) && state.lastBackupDate !== today && !dismissed;
+          banner.classList.toggle('hidden', !show);
         }
       }
 
@@ -1547,13 +1570,94 @@
       const bModal = document.getElementById('backup-modal');
       document.getElementById('open-backup-modal').addEventListener('click', () => { updateBackupHint(); bModal.classList.remove('hidden'); });
       document.getElementById('close-backup-modal').addEventListener('click', () => bModal.classList.add('hidden'));
-      document.getElementById('export-json-btn').addEventListener('click', () => {
+      function triggerJsonBackup() {
         state.lastBackupDate = todayMMT(); saveState(); updateBackupHint();
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `2027_plan_backup_${state.activeDate}.json`; a.click(); showToast('Backup JSON downloaded');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `2027_plan_backup_${todayMMT()}.json`; a.click(); showToast('Backup JSON downloaded');
+      }
+      document.getElementById('export-json-btn').addEventListener('click', triggerJsonBackup);
+      const bNowBtn = document.getElementById('banner-backup-now-btn');
+      if (bNowBtn) bNowBtn.addEventListener('click', triggerJsonBackup);
+      const bDismissBtn = document.getElementById('banner-backup-dismiss-btn');
+      if (bDismissBtn) bDismissBtn.addEventListener('click', () => {
+        sessionStorage.setItem('backupBannerDismissed', todayMMT());
+        updateBackupHint();
       });
+      function mergeBackupState(cur, inc) {
+        const out = JSON.parse(JSON.stringify(cur));
+        // Merge dailyLogs by date (never deletes existing dates)
+        const inLogs = inc.dailyLogs || {};
+        out.dailyLogs = out.dailyLogs || {};
+        let addedDays = 0;
+        Object.keys(inLogs).forEach(dt => {
+          const b = inLogs[dt]; if (!b) return;
+          if (!out.dailyLogs[dt]) {
+            out.dailyLogs[dt] = JSON.parse(JSON.stringify(b));
+            addedDays++;
+          } else {
+            const a = out.dailyLogs[dt];
+            ['tasks', 'workoutDone', 'meals', 'warmupDone', 'cooldownDone'].forEach(k => {
+              a[k] = Object.assign({}, b[k] || {}, a[k] || {});
+              Object.keys(b[k] || {}).forEach(id => { if (b[k][id]) a[k][id] = true; });
+            });
+            a.workoutReps = Object.assign({}, b.workoutReps || {}, a.workoutReps || {});
+            a.water = Math.max(Number(a.water || 0), Number(b.water || 0));
+            a.meditateMin = Math.max(Number(a.meditateMin || 0), Number(b.meditateMin || 0));
+            a.smokeFree = !!(a.smokeFree || b.smokeFree);
+            a.sleepOk = !!(a.sleepOk || b.sleepOk);
+            if (!a.note && b.note) a.note = b.note;
+          }
+        });
+        // Merge transactions deduped by id
+        const seenTx = new Set((out.transactions || []).map(t => t.id));
+        let addedTx = 0;
+        (inc.transactions || []).forEach(t => {
+          if (t && t.id && !seenTx.has(t.id)) {
+            out.transactions.push(JSON.parse(JSON.stringify(t)));
+            seenTx.add(t.id);
+            addedTx++;
+          }
+        });
+        // Merge weightHistory deduped by label|weight
+        const seenW = new Set((out.weightHistory || []).map(w => `${w.label}|${w.weight}`));
+        (inc.weightHistory || []).forEach(w => {
+          const k = `${w.label}|${w.weight}`;
+          if (w && !seenW.has(k)) { out.weightHistory.push(w); seenW.add(k); }
+        });
+        // Merge incomeCategories
+        (inc.incomeCategories || []).forEach(c => {
+          if (c && !(out.incomeCategories || []).includes(c)) out.incomeCategories.push(c);
+        });
+        // Merge expenseCategories & subs
+        (inc.expenseCategories || []).forEach(ic => {
+          const ex = (out.expenseCategories || []).find(c => c.name === ic.name);
+          if (!ex) out.expenseCategories.push(JSON.parse(JSON.stringify(ic)));
+          else (ic.subs || []).forEach(s => { if (!ex.subs.includes(s)) ex.subs.push(s); });
+        });
+        // Merge accounts & subs
+        (inc.accounts || []).forEach(ia => {
+          const ex = (out.accounts || []).find(a => a.name === ia.name);
+          if (!ex) out.accounts.push(JSON.parse(JSON.stringify(ia)));
+          else (ia.subs || []).forEach(s => { if (!ex.subs.includes(s)) ex.subs.push(s); });
+        });
+        // Keep newest backup date
+        if (inc.lastBackupDate && (!out.lastBackupDate || inc.lastBackupDate > out.lastBackupDate)) {
+          out.lastBackupDate = inc.lastBackupDate;
+        }
+        return { state: out, addedDays, addedTx };
+      }
+
       document.getElementById('import-json-input').addEventListener('change', e => {
         const file = e.target.files[0]; if (!file) return;
-        const r = new FileReader(); r.onload = () => { try { state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(r.result)); state.demoMode = false; saveState(); renderAll(); bModal.classList.add('hidden'); showToast('Restored!'); } catch (err) { showToast('Invalid JSON'); } };
+        const r = new FileReader(); r.onload = () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            const prev = JSON.stringify(state);
+            const res = mergeBackupState(state, parsed);
+            state = res.state;
+            state.demoMode = false; saveState(); renderAll(); bModal.classList.add('hidden');
+            showToast(`Merged (+${res.addedDays} days, +${res.addedTx} tx)`, () => { state = JSON.parse(prev); saveState(); renderAll(); });
+          } catch (err) { showToast('Invalid JSON'); }
+        };
         r.readAsText(file); e.target.value = '';
       });
 
