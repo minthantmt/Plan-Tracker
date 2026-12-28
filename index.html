@@ -367,7 +367,7 @@
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
           <p class="text-[10px] font-semibold uppercase text-slate-500">Today</p>
           <p class="text-xl font-bold" id="wo-kpi-today">0 / 5</p>
-          <p class="text-[11px] text-slate-500" id="wo-kpi-mode">Upper</p>
+          <p class="text-[11px] text-slate-500" id="wo-kpi-mode">Full Body</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
           <p class="text-[10px] font-semibold uppercase text-slate-500">Today Bar</p>
@@ -378,8 +378,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-xl">
-          <button type="button" data-workout="upper" class="workout-mode-btn tab-active px-3.5 py-1.5 rounded-lg text-xs font-semibold">Upper</button>
-          <button type="button" data-workout="lower" class="workout-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Lower</button>
+          <button type="button" data-workout="fullbody" class="workout-mode-btn tab-active px-3.5 py-1.5 rounded-lg text-xs font-semibold">Full Body</button>
           <button type="button" data-workout="rest" class="workout-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Rest</button>
         </div>
         <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 rounded-xl">
@@ -393,12 +392,12 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-          <div class="flex justify-between mb-2.5"><h2 id="workout-title" class="text-sm font-semibold">Upper Body Day</h2><button type="button" id="clear-workout-sets" class="text-xs text-slate-500 hover:text-rose-500">Clear</button></div>
+          <div class="flex justify-between mb-2.5"><h2 id="workout-title" class="text-sm font-semibold">Full Body Day</h2><button type="button" id="clear-workout-sets" class="text-xs text-slate-500 hover:text-rose-500">Clear</button></div>
           <div id="workout-exercises" class="space-y-2.5"></div>
         </div>
         <div class="space-y-3">
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4"><h3 class="text-xs font-bold mb-2">Warm-Up (3–5 min)</h3><div id="warmup-list" class="space-y-1.5 text-xs"></div></div>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4"><h3 class="text-xs font-bold mb-2">Cool-Down (3 min)</h3><div id="cooldown-list" class="space-y-1.5 text-xs"></div></div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4"><h3 class="text-xs font-bold mb-2">Warm-Up (~5 min)</h3><div id="warmup-list" class="space-y-1.5 text-xs"></div></div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4"><h3 class="text-xs font-bold mb-2">Cool-Down (~5 min)</h3><div id="cooldown-list" class="space-y-1.5 text-xs"></div></div>
         </div>
       </div>
     </section>
@@ -651,7 +650,7 @@
       // RESTORED t9: Quit energy drink & coffee check!
       const ROUTINE_TASKS = [
         { id: 't1', time: '7:00 AM', short: 'Wake Water', label: 'Drink water after waking up', group: 'Morning' },
-        { id: 't2', time: '5:30 PM', short: 'Workout', label: 'Workout (Upper / Lower / Rest)', group: 'Evening' },
+        { id: 't2', time: '5:30 PM', short: 'Workout', label: 'Workout (Full Body / Rest)', group: 'Evening' },
         { id: 't3', time: '7:00 PM', short: 'Language', label: 'Language Learning (English / Chinese)', group: 'Evening' },
         { id: 't4', time: '9:00 PM', short: 'Extra Learn', label: 'Extra Learning', group: 'Night' },
         { id: 't5', time: '9:50 PM', short: 'Log Expense', label: 'Log expenses', group: 'Night' },
@@ -662,20 +661,43 @@
         { id: 't10', time: '10:40 PM', short: 'Smoke-Free', label: 'Quit smoke check and sleep', group: 'Night' }
       ];
 
+      function getWorkoutMonthPhase(dateStr) {
+        const ym = (dateStr || '2027-01-01').slice(0, 7);
+        if (ym <= '2027-01') return 1;
+        if (ym === '2027-02') return 2;
+        return 3;
+      }
+
+      function getFullBodyExercises(phase) {
+        if (phase === 1) {
+          return [
+            { id: 'f1', name: 'Incline Push-ups (Chest, Shoulders, Triceps)', sets: '3 × 12' },
+            { id: 'f2', name: 'Bodyweight Squats (Quads, Glutes)', sets: '3 × 15' },
+            { id: 'f3', name: 'Backpack Rows (Back, Biceps)', sets: '3 × 12' },
+            { id: 'f4', name: 'Glute Bridges (Glutes, Hamstrings)', sets: '3 × 15' },
+            { id: 'f5', name: 'Plank (Core / Abs)', sets: '3 × 40s' }
+          ];
+        }
+        if (phase === 2) {
+          return [
+            { id: 'f1', name: 'Push-ups (Chest, Shoulders, Triceps)', sets: '3 × 8–10' },
+            { id: 'f2', name: 'Bodyweight Squats (Quads, Glutes)', sets: '3 × 20' },
+            { id: 'f3', name: 'Backpack Rows (Back, Biceps)', sets: '3 × 16' },
+            { id: 'f4', name: 'Glute Bridges (Glutes, Hamstrings)', sets: '3 × 20' },
+            { id: 'f5', name: 'Plank (Core / Abs)', sets: '3 × 50s' }
+          ];
+        }
+        return [
+          { id: 'f1', name: 'Push-ups (Chest, Shoulders, Triceps)', sets: '3 × 8–12' },
+          { id: 'f2', name: 'Bodyweight Squats (Quads, Glutes)', sets: '3 × 25' },
+          { id: 'f3', name: 'Backpack Rows (Back, Biceps)', sets: '3 × 20' },
+          { id: 'f4', name: 'Glute Bridges (Glutes, Hamstrings)', sets: '3 × 25' },
+          { id: 'f5', name: 'Plank (Core / Abs)', sets: '3 × 60s' }
+        ];
+      }
+
       const WORKOUT_PLANS = {
-        upper: { title: 'Upper Body Day', exercises: [
-          { id: 'u1', name: 'Push-up (Chest, Shoulders, Triceps)', sets: '3 × 8–15' },
-          { id: 'u2', name: 'Pull-up (Back, Biceps)', sets: '3 × max (up to 15)' },
-          { id: 'u3', name: 'Backpack Shrugs (Upper Traps)', sets: '2 × 12–15' },
-          { id: 'u4', name: 'Backpack Bicep Curls (Biceps)', sets: '2 × 10–15' },
-          { id: 'u5', name: 'Superman (Lower Back, Glutes)', sets: '3 × 10–15' }
-        ]},
-        lower: { title: 'Lower Body Day', exercises: [
-          { id: 'l1', name: 'Squat (Quads, Glutes)', sets: '3 × 12–15' },
-          { id: 'l2', name: 'Reverse Lunge (Glutes, Quads, Balance)', sets: '3 × 10–15/leg' },
-          { id: 'l3', name: 'Glute Bridge (Glutes, Hamstrings)', sets: '3 × 12–15' },
-          { id: 'l4', name: 'Plank (Core / Abs)', sets: '3 × 60–180s' }
-        ]},
+        fullbody: { title: 'Full Body Day', exercises: getFullBodyExercises(1) },
         rest: { title: 'Rest & Recovery Day', exercises: [
           { id: 'r1', name: 'Easy Walk (Full Body, Recovery)', sets: '15–20 min' },
           { id: 'r2', name: 'Gentle Stretching (Mobility)', sets: '5–10 min' },
@@ -683,8 +705,26 @@
           { id: 'r4', name: 'Sleep Window (Growth & Recovery)', sets: '11 PM – 7 AM' }
         ]}
       };
-      const WARMUP_ITEMS = ['Arm circles (30s each way)', 'Torso twists (30s)', 'Air squats (10 slow reps)', 'Wrist & shoulder rolls (30s)'];
-      const COOLDOWN_ITEMS = ['Chest doorway stretch (30s)', 'Quad & hamstring stretch (30s/side)', 'Deep breathing (5 slow breaths)'];
+
+      function getActiveWorkoutPlan(mode, dateStr) {
+        if (mode === 'rest') return WORKOUT_PLANS.rest;
+        const phase = getWorkoutMonthPhase(dateStr);
+        const phaseLabel = phase === 1 ? 'Month 1' : phase === 2 ? 'Month 2' : 'Month 3+';
+        return { title: `Full Body Day (${phaseLabel})`, exercises: getFullBodyExercises(phase) };
+      }
+
+      const WARMUP_ITEMS = [
+        'Arm Circles (15 fwd / 15 back)',
+        'Torso Twists (15 each side)',
+        'Leg Swings (10 each side)',
+        'Warm-up Set (5 Push-ups + 5 Squats)'
+      ];
+      const COOLDOWN_ITEMS = [
+        'Doorway Chest Stretch (20–30s)',
+        "Child's Pose (20–30s)",
+        'Standing Quad Stretch (20–30s/side)',
+        'Seated Hamstring Stretch (20–30s)'
+      ];
       const MEAL_ITEMS = [
         { id: 'm1', time: 'Breakfast', name: '2 boiled eggs + 2 slices bread + 1 banana', protein: 18, kcal: 400 },
         { id: 'm2', time: 'Lunch', name: 'Rice + meat/fish + beans or potato', protein: 36, kcal: 760 },
@@ -727,7 +767,7 @@
         weightHistory: [{ label: 'Start (1 Jan)', weight: 110.0 }],
         manualGoalStatus: {},
         selectedIdea: LEARNING_IDEAS[0],
-        workoutMode: 'upper',
+        workoutMode: 'fullbody',
         transactions: []
       };
 
@@ -838,7 +878,7 @@
           const done = Object.values(log.workoutDone || {}).filter(Boolean).length;
           if (done > 0 || log.tasks?.t2) {
             days++;
-            sum += Math.min(100, Math.round((done / Math.max(4, done)) * 100));
+            sum += Math.min(100, Math.round((done / Math.max(5, done)) * 100));
           }
         });
         return { pct: days ? Math.round(sum / days) : 0, days };
@@ -1165,7 +1205,8 @@
       // ===== RENDER WORKOUT =====
       function renderWorkout() {
         const log = getDayLog(state.activeDate);
-        const plan = WORKOUT_PLANS[state.workoutMode];
+        if (state.workoutMode !== 'rest' && state.workoutMode !== 'fullbody') state.workoutMode = 'fullbody';
+        const plan = getActiveWorkoutPlan(state.workoutMode, state.activeDate);
         const wo = calcWorkoutOverallPct();
         const todayDone = plan.exercises.filter(ex => log.workoutDone[ex.id]).length;
         const todayPct = Math.round((todayDone / plan.exercises.length) * 100);
