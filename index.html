@@ -434,19 +434,26 @@
         </div>
       </div>
 
-      <!-- Income | Expenses | Total KPI row -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <!-- Income | Expenses | Saving | Total (Left to Spend) KPI row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/70 p-3.5 text-center">
           <p class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Income · <span class="exp-range-txt"></span></p>
-          <p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="exp-kpi-income">0 Ks</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="exp-kpi-income">0 Ks</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/70 p-3.5 text-center">
           <p class="text-[10px] font-semibold uppercase text-rose-600 dark:text-rose-400">Expenses · <span class="exp-range-txt"></span></p>
-          <p class="text-2xl font-extrabold text-rose-600 dark:text-rose-400" id="exp-kpi-expense">0 Ks</p>
+          <p class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400" id="exp-kpi-expense">0 Ks</p>
+          <p class="text-[10px] text-slate-500 mt-0.5" id="exp-kpi-expense-sub">Includes Loan · No Saving</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-900/70 p-3.5 text-center">
+          <p class="text-[10px] font-semibold uppercase text-sky-600 dark:text-sky-400">Saving · <span class="exp-range-txt"></span></p>
+          <p class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400" id="exp-kpi-saving">0 Ks</p>
+          <p class="text-[10px] text-slate-500 mt-0.5" id="exp-kpi-saving-total">Total Saved: 0 Ks</p>
         </div>
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 text-center">
-          <p class="text-[10px] font-semibold uppercase text-slate-500">Total (Net Balance)</p>
-          <p class="text-2xl font-extrabold" id="exp-kpi-total">0 Ks</p>
+          <p class="text-[10px] font-semibold uppercase text-slate-500">Total (Left to Spend)</p>
+          <p class="text-xl sm:text-2xl font-extrabold" id="exp-kpi-total">0 Ks</p>
+          <p class="text-[10px] text-slate-500 mt-0.5">Income − (Exp + Sav)</p>
         </div>
       </div>
 
@@ -465,19 +472,22 @@
 
       <!-- Account Balances -->
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5">
-        <div class="flex items-center justify-between mb-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <h3 class="text-xs font-bold uppercase text-slate-500">Accounts Balance</h3>
-          <button type="button" id="open-manage-modal" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Manage Categories / Accounts</button>
+          <div class="flex items-center gap-3">
+            <button type="button" id="open-budget-modal" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Edit Budget</button>
+            <button type="button" id="open-manage-modal" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Manage Categories / Accounts</button>
+          </div>
         </div>
         <div id="account-balances-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
       </div>
 
-      <!-- Entry Form + Editable Budget -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
-          <div class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+      <!-- Entry Form -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 max-w-2xl mx-auto">
+          <div class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
             <button type="button" data-txmode="expense" class="txmode-btn tab-active py-1.5 rounded-lg text-xs font-semibold">Expense</button>
             <button type="button" data-txmode="income" class="txmode-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Income</button>
+            <button type="button" data-txmode="saving" class="txmode-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Saving</button>
             <button type="button" data-txmode="transfer" class="txmode-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Transfer</button>
           </div>
           <!-- 1-Tap Quick Add Presets -->
@@ -486,7 +496,7 @@
             <button type="button" data-qa="Food & Drink|Snacks & Drink|Snack" class="qa-btn px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold">+ Snack</button>
             <button type="button" data-qa="Transport|Fuel|Fuel" class="qa-btn px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold">+ Fuel</button>
             <button type="button" data-qa="Bills|Phone Bills|Phone Bill" class="qa-btn px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold">+ Phone</button>
-            <button type="button" data-qa="Saving||Saving" class="qa-btn px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">+ Saving</button>
+            <button type="button" data-qa="__SAVING__||Saving" class="qa-btn px-2 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[10px] font-semibold">+ Saving</button>
           </div>
 
           <div id="tx-cat-wrap">
@@ -509,12 +519,6 @@
           <input type="text" id="tx-note" placeholder="Optional note" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm" />
           <button type="button" id="save-tx-btn" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold">Save Entry</button>
           <button type="button" id="cancel-edit-tx" class="hidden w-full py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">Cancel Edit</button>
-        </div>
-
-        <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-          <div class="flex justify-between mb-2"><h3 class="text-sm font-semibold">Monthly Budget per Category (Editable)</h3><span class="text-[11px] text-slate-500">Tap Ks to edit</span></div>
-          <div id="budget-categories" class="space-y-2"></div>
-        </div>
       </div>
 
       <!-- Transactions Search, Filter, Edit & Delete -->
@@ -528,6 +532,31 @@
           </div>
         </div>
         <div id="tx-list" class="space-y-1.5 max-h-72 overflow-y-auto text-xs"></div>
+      </div>
+
+      <!-- Monthly Budget Plan (Read-only) + Rollover Balances (All Categories) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 class="text-base font-extrabold" id="mbc-title">Jan 2027 Budget</h3>
+              <p class="text-[11px] text-slate-500" id="mbc-subtitle">Dec 2026 salary · Temporary 600k</p>
+            </div>
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 whitespace-nowrap" id="mbc-total-badge">600,000 Ks</span>
+          </div>
+          <div id="monthly-budget-checklist" class="space-y-1.5"></div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 class="text-sm font-bold">Rollover Balances (All Categories)</h3>
+              <p class="text-[11px] text-slate-500">Carry-over + Month Budget − Spent</p>
+            </div>
+            <button type="button" id="open-sweep-modal" class="px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-semibold whitespace-nowrap">Move to Saving</button>
+          </div>
+          <div id="rollover-balances-list" class="space-y-2"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -560,10 +589,18 @@
   </nav>
 
   <!-- Add Modal -->
-  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="add-modal" style="z-index:60" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xs w-full p-5 shadow-xl space-y-3">
       <h3 class="text-sm font-bold" id="add-modal-title">Add New</h3>
       <input type="text" id="add-modal-input" placeholder="Enter name" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+      <div id="add-modal-group-wrap" class="hidden space-y-1">
+        <label for="add-modal-group" class="text-[11px] text-slate-500 block">Account Group</label>
+        <select id="add-modal-group" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+          <option value="Cash">Cash</option>
+          <option value="Account">Account</option>
+          <option value="Pay">Pay</option>
+        </select>
+      </div>
       <div class="flex justify-end gap-2">
         <button type="button" id="add-modal-cancel" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">Cancel</button>
         <button type="button" id="add-modal-save" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-semibold">Add</button>
@@ -579,7 +616,55 @@
     </div>
   </div>
 
+  <!-- Edit Monthly Budget Modal -->
+  <div id="budget-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3 max-h-[82vh] overflow-y-auto">
+      <div class="flex justify-between items-start gap-2">
+        <div>
+          <h3 class="text-sm font-bold" id="budget-modal-title">Edit Monthly Budget</h3>
+          <p class="text-[11px] text-slate-500">Overrides this month only · Other months keep 2027 Auto plan</p>
+        </div>
+        <button type="button" id="close-budget-modal" class="text-slate-400 text-lg font-bold leading-none">&times;</button>
+      </div>
+      <div id="budget-modal-list" class="space-y-2 text-xs"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+        <span class="font-semibold text-slate-500">Expense Budget Total</span>
+        <span id="budget-modal-total" class="font-mono font-bold text-slate-900 dark:text-slate-100">0 Ks</span>
+      </div>
+      <div class="flex flex-wrap justify-between gap-2 pt-1">
+        <button type="button" id="reset-budget-auto-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">Reset to 2027 Auto</button>
+        <div class="flex gap-2">
+          <button type="button" id="cancel-budget-modal" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">Cancel</button>
+          <button type="button" id="save-budget-modal" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Save Budget</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Backup Modal -->
+  <div id="sweep-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="text-base font-bold">Move Rollover to Saving</h3><button type="button" id="close-sweep-modal" class="text-slate-400 text-lg font-bold">&times;</button></div>
+      <p class="text-[11px] text-slate-500">Pick a category with positive rollover surplus. This moves money into Total Saved without adding a fake expense.</p>
+      <div>
+        <label class="text-[11px] text-slate-500 block mb-1">Category</label>
+        <select id="sweep-category" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></select>
+      </div>
+      <div>
+        <label class="text-[11px] text-slate-500 block mb-1">Amount (Ks)</label>
+        <input type="number" id="sweep-amount" min="1" step="500" placeholder="Amount (Ks)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+      </div>
+      <div>
+        <label class="text-[11px] text-slate-500 block mb-1">Note (optional)</label>
+        <input type="text" id="sweep-note" value="Rollover sweep to Saving" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancel-sweep-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs">Cancel</button>
+        <button type="button" id="confirm-sweep-btn" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-semibold">Move to Saving</button>
+      </div>
+    </div>
+  </div>
+
   <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
       <div class="flex justify-between items-center"><h3 class="text-base font-bold">Backup &amp; Restore</h3><button type="button" id="close-backup-modal" class="text-slate-400 text-lg font-bold">&times;</button></div>
@@ -748,9 +833,9 @@
         incomeCategories: ['Salary', 'Gift & Allowance'],
         expenseCategories: [
           { name: 'Home', subs: [], budget: 300000 },
-          { name: 'Saving', subs: [], budget: 70000 },
           { name: 'Food & Drink', subs: ['Meals', 'Snacks & Drink', 'Hangout'], budget: 140000 },
-          { name: 'Personal', subs: ['Grooming & Skincare', 'Clothes & Fashion'], budget: 120000 },
+          { name: 'Personal', subs: ['Grooming & Skincare', 'Clothes & Fashion'], budget: 100000 },
+          { name: 'Loan', subs: [], budget: 0 },
           { name: 'Transport', subs: ['Fuel', 'Maintenance'], budget: 50000 },
           { name: 'Bills', subs: ['Phone Bills', 'Rent & Utilities', 'Subscriptions'], budget: 50000 }
         ],
@@ -768,6 +853,9 @@
         manualGoalStatus: {},
         selectedIdea: LEARNING_IDEAS[0],
         workoutMode: 'fullbody',
+        budgetChecks: {},
+        budgetOverrides: {},
+        rolloverSweeps: [],
         transactions: []
       };
 
@@ -779,8 +867,22 @@
             const parsed = JSON.parse(raw);
             const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
             if (!merged.expenseCategories.some(c => c.name === 'Personal')) {
-              merged.expenseCategories.splice(3, 0, { name: 'Personal', subs: ['Grooming & Skincare', 'Clothes & Fashion'], budget: 120000 });
+              merged.expenseCategories.splice(2, 0, { name: 'Personal', subs: ['Grooming & Skincare', 'Clothes & Fashion'], budget: 100000 });
             }
+            merged.expenseCategories = merged.expenseCategories.filter(c => c.name !== 'Saving');
+            if (!merged.expenseCategories.some(c => c.name === 'Loan')) {
+              merged.expenseCategories.splice(3, 0, { name: 'Loan', subs: [], budget: 0 });
+            }
+            if (!merged.budgetChecks || typeof merged.budgetChecks !== 'object') merged.budgetChecks = {};
+            if (!merged.budgetOverrides || typeof merged.budgetOverrides !== 'object') merged.budgetOverrides = {};
+            if (!Array.isArray(merged.rolloverSweeps)) merged.rolloverSweeps = [];
+            (merged.transactions || []).forEach(t => {
+              if (t && t.type === 'expense' && t.category === 'Saving') {
+                t.type = 'saving';
+                t.category = 'Saving';
+                t.subCategory = '';
+              }
+            });
             return merged;
           }
           const v3 = localStorage.getItem('plan_2027_tracker_v3');
@@ -895,18 +997,141 @@
         return { label: state.activeMonth, txs: state.transactions.filter(t => t.month === state.activeMonth), budgetMult: 1 };
       }
 
+      const MONTH_LABELS = { '01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'May','06':'Jun','07':'Jul','08':'Aug','09':'Sep','10':'Oct','11':'Nov','12':'Dec' };
+      function getMonthBudgetPlan(monthStr) {
+        const m = monthStr || '2027-01';
+        const mm = m.slice(5, 7), yy = m.slice(0, 4);
+        const mName = `${MONTH_LABELS[mm] || mm} ${yy}`;
+        if (m <= '2027-01') {
+          return {
+            title: `${mName} Budget`,
+            subtitle: 'Dec 2026 salary · Temporary 600k',
+            total: 600000,
+            saving: 40000,
+            budgets: { 'Home': 300000, 'Food & Drink': 140000, 'Personal': 20000, 'Loan': 0, 'Transport': 50000, 'Bills': 50000 },
+            items: [
+              { key: 'Home', label: 'Home', amount: 300000 },
+              { key: 'Food & Drink', label: 'Food & Drink (35k/wk)', amount: 140000 },
+              { key: 'Personal', label: 'Personal (Haircut)', amount: 20000 },
+              { key: 'Saving', label: 'Saving', amount: 40000 },
+              { key: 'Transport', label: 'Transport', amount: 50000 },
+              { key: 'Bills', label: 'Bills', amount: 50000 }
+            ]
+          };
+        }
+        if (m === '2027-02' || m === '2027-03') {
+          const step = m === '2027-02' ? '1/3' : '2/3';
+          return {
+            title: `${mName} Budget (Loan ${step})`,
+            subtitle: 'Separate Loan & Saving · 850k plan',
+            total: 850000,
+            saving: 90000,
+            budgets: { 'Home': 300000, 'Food & Drink': 140000, 'Personal': 100000, 'Loan': 120000, 'Transport': 50000, 'Bills': 50000 },
+            items: [
+              { key: 'Home', label: 'Home', amount: 300000 },
+              { key: 'Food & Drink', label: 'Food & Drink (35k/wk)', amount: 140000 },
+              { key: 'Personal', label: 'Personal', amount: 100000 },
+              { key: 'Loan', label: `Loan (${step})`, amount: 120000, isLoan: true },
+              { key: 'Saving', label: 'Saving', amount: 90000 },
+              { key: 'Transport', label: 'Transport', amount: 50000 },
+              { key: 'Bills', label: 'Bills', amount: 50000 }
+            ]
+          };
+        }
+        if (m === '2027-04') {
+          return {
+            title: `${mName} Budget (Loan 3/3)`,
+            subtitle: 'Final Loan payment · 350k Cleared!',
+            total: 850000,
+            saving: 100000,
+            budgets: { 'Home': 300000, 'Food & Drink': 140000, 'Personal': 100000, 'Loan': 110000, 'Transport': 50000, 'Bills': 50000 },
+            items: [
+              { key: 'Home', label: 'Home', amount: 300000 },
+              { key: 'Food & Drink', label: 'Food & Drink (35k/wk)', amount: 140000 },
+              { key: 'Personal', label: 'Personal', amount: 100000 },
+              { key: 'Loan', label: 'Loan (3/3 — Cleared!)', amount: 110000, isLoan: true },
+              { key: 'Saving', label: 'Saving', amount: 100000 },
+              { key: 'Transport', label: 'Transport', amount: 50000 },
+              { key: 'Bills', label: 'Bills', amount: 50000 }
+            ]
+          };
+        }
+        return {
+          title: `${mName} Budget`,
+          subtitle: 'Phase 2 · Loan cleared · 850k plan',
+          total: 850000,
+          saving: 150000,
+          budgets: { 'Home': 300000, 'Food & Drink': 150000, 'Personal': 150000, 'Loan': 0, 'Transport': 50000, 'Bills': 50000 },
+          items: [
+            { key: 'Home', label: 'Home', amount: 300000 },
+            { key: 'Food & Drink', label: 'Food & Drink', amount: 150000 },
+            { key: 'Personal', label: 'Personal', amount: 150000 },
+            { key: 'Saving', label: 'Saving', amount: 150000 },
+            { key: 'Transport', label: 'Transport', amount: 50000 },
+            { key: 'Bills', label: 'Bills', amount: 50000 }
+          ]
+        };
+      }
+
+      function getCategoryAutoBudgetForMonth(catName, monthStr) {
+        const plan = getMonthBudgetPlan(monthStr);
+        if (Object.prototype.hasOwnProperty.call(plan.budgets, catName)) return plan.budgets[catName];
+        const found = state.expenseCategories.find(c => c.name === catName);
+        return found ? Number(found.budget || 0) : 0;
+      }
+
+      function getCategoryBaseBudgetForMonth(catName, monthStr) {
+        const m = monthStr || state.activeMonth;
+        const ov = state.budgetOverrides && state.budgetOverrides[m];
+        if (ov && Object.prototype.hasOwnProperty.call(ov, catName)) return Number(ov[catName] || 0);
+        return getCategoryAutoBudgetForMonth(catName, m);
+      }
+
+      function calcTotalSavedThrough(monthStr) {
+        let total = 0;
+        (state.transactions || []).forEach(t => {
+          if (t.type === 'saving' && (!monthStr || t.month <= monthStr)) total += Number(t.amount || 0);
+        });
+        (state.rolloverSweeps || []).forEach(s => {
+          if (!monthStr || s.month <= monthStr) total += Number(s.amount || 0);
+        });
+        return total;
+      }
+
+      function calcRolloverForMonth(monthStr) {
+        const curMonth = monthStr || state.activeMonth;
+        const monthsUpTo = MONTHS_2027.filter(m => m <= curMonth);
+        const rows = [];
+        state.expenseCategories.forEach(c => {
+          let carry = 0, curBudget = 0, curSpent = 0, curSwept = 0;
+          monthsUpTo.forEach(m => {
+            const b = getCategoryBaseBudgetForMonth(c.name, m);
+            const sp = (state.transactions || []).filter(t => t.type === 'expense' && t.category === c.name && t.month === m).reduce((acc, t) => acc + Number(t.amount || 0), 0);
+            const sw = (state.rolloverSweeps || []).filter(s => s.category === c.name && s.month === m).reduce((acc, s) => acc + Number(s.amount || 0), 0);
+            if (m < curMonth) carry += (b - sp - sw);
+            else { curBudget = b; curSpent = sp; curSwept = sw; }
+          });
+          if (c.name === 'Loan' && carry === 0 && curBudget === 0 && curSpent === 0 && curSwept === 0) return;
+          const pool = carry + curBudget;
+          const avail = pool - curSpent - curSwept;
+          rows.push({ name: c.name, carry, budget: curBudget, spent: curSpent, swept: curSwept, pool, avail });
+        });
+        return rows;
+      }
+
       function calcMoneyForTxs(txs) {
-        let income = 0, expense = 0;
+        let income = 0, expense = 0, saving = 0;
         const expByCat = {};
         state.expenseCategories.forEach(c => { expByCat[c.name] = 0; });
         txs.forEach(t => {
           if (t.type === 'income') income += Number(t.amount || 0);
+          else if (t.type === 'saving') saving += Number(t.amount || 0);
           else if (t.type === 'expense') {
             expense += Number(t.amount || 0);
             expByCat[t.category] = (expByCat[t.category] || 0) + Number(t.amount || 0);
           }
         });
-        return { income, expense, net: income - expense, expByCat };
+        return { income, expense, saving, net: income - (expense + saving), expByCat };
       }
 
       function calcAccountBalances() {
@@ -1284,10 +1509,10 @@
           else b.classList.remove('text-slate-600', 'dark:text-slate-300');
         });
         document.getElementById('quick-add-row').classList.toggle('hidden', mode !== 'expense');
-        document.getElementById('tx-cat-wrap').classList.toggle('hidden', mode === 'transfer');
+        document.getElementById('tx-cat-wrap').classList.toggle('hidden', mode === 'transfer' || mode === 'saving');
         document.getElementById('tx-subcat-wrap').classList.toggle('hidden', mode !== 'expense');
         document.getElementById('tx-toacc-wrap').classList.toggle('hidden', mode !== 'transfer');
-        document.getElementById('tx-acc-label').textContent = mode === 'transfer' ? 'From Account' : 'Account';
+        document.getElementById('tx-acc-label').textContent = mode === 'transfer' ? 'From Account' : mode === 'saving' ? 'Saving Account / Envelope' : 'Account';
 
         const catSel = document.getElementById('tx-category');
         const prev = catSel.value; catSel.innerHTML = '';
@@ -1338,10 +1563,57 @@
         document.querySelectorAll('.exp-range-txt').forEach(el => { el.textContent = label; });
         const money = calcMoneyForTxs(txs);
 
+        const sweepInRange = (state.rolloverSweeps || []).filter(s => state.expPeriod === 'annually' ? s.date.startsWith('2027-') : state.expPeriod === 'monthly' ? s.month === state.activeMonth : (() => { const b = getWeekBoundsSunSat(state.activeDate); return s.date >= b.start && s.date <= b.end; })()).reduce((a, s) => a + Number(s.amount || 0), 0);
+        const totalSavedRoll = calcTotalSavedThrough(state.expPeriod === 'annually' ? '2027-12' : state.activeMonth);
         document.getElementById('exp-kpi-income').textContent = formatKs(money.income);
         document.getElementById('exp-kpi-expense').textContent = formatKs(money.expense);
+        document.getElementById('exp-kpi-saving').textContent = formatKs(money.saving + sweepInRange);
+        document.getElementById('exp-kpi-saving-total').textContent = `Total Saved: ${formatKs(totalSavedRoll)}`;
         document.getElementById('exp-kpi-total').textContent = formatKs(money.net);
-        document.getElementById('exp-kpi-total').className = `text-2xl font-extrabold ${money.net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+        document.getElementById('exp-kpi-total').className = `text-xl sm:text-2xl font-extrabold ${money.net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+
+        // Monthly Budget Plan (Read-only list, NO checkboxes; reflects per-month overrides)
+        const mPlan = getMonthBudgetPlan(state.activeMonth);
+        const monthOv = (state.budgetOverrides && state.budgetOverrides[state.activeMonth]) || null;
+        const planItems = mPlan.items.map(it => {
+          if (it.key === 'Saving') return { ...it };
+          const amt = (monthOv && Object.prototype.hasOwnProperty.call(monthOv, it.key)) ? Number(monthOv[it.key] || 0) : it.amount;
+          return { ...it, amount: amt };
+        });
+        const planKeys = new Set(planItems.map(it => it.key));
+        state.expenseCategories.forEach(c => {
+          if (!planKeys.has(c.name)) {
+            const amt = getCategoryBaseBudgetForMonth(c.name, state.activeMonth);
+            if (amt > 0) planItems.push({ key: c.name, label: c.name, amount: amt });
+          }
+        });
+        const planTotal = planItems.reduce((s, it) => s + Number(it.amount || 0), 0);
+        document.getElementById('mbc-title').textContent = mPlan.title;
+        document.getElementById('mbc-subtitle').textContent = monthOv ? `${mPlan.subtitle} · Custom override` : mPlan.subtitle;
+        document.getElementById('mbc-total-badge').textContent = formatKs(planTotal);
+        const mbcRoot = document.getElementById('monthly-budget-checklist');
+        mbcRoot.innerHTML = '';
+        planItems.forEach(it => {
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${it.key === 'Saving' ? 'bg-sky-50/60 dark:bg-sky-950/20 border-sky-200 dark:border-sky-900/60' : it.isLoan ? 'bg-amber-50/60 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900/60' : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-800'}`;
+          row.innerHTML = `<span class="text-xs font-medium truncate">${it.label}</span><span class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatKs(it.amount)}</span>`;
+          mbcRoot.appendChild(row);
+        });
+
+        // Rollover Balances (All Categories)
+        const rollRows = calcRolloverForMonth(state.activeMonth);
+        const rollRoot = document.getElementById('rollover-balances-list');
+        rollRoot.innerHTML = '';
+        rollRows.forEach(r => {
+          const pct = r.pool > 0 ? Math.min(100, Math.round(((r.spent + r.swept) / r.pool) * 100)) : 0;
+          const card = document.createElement('div');
+          card.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-1';
+          const availCls = r.avail > 0 ? 'text-emerald-600 dark:text-emerald-400' : r.avail < 0 ? 'text-rose-500' : 'text-slate-500';
+          const availTxt = `${r.avail > 0 ? '+' : ''}${formatKs(r.avail)}`;
+          const sweptTxt = r.swept > 0 ? ` − Swept ${r.swept.toLocaleString()}` : '';
+          card.innerHTML = `<div class="flex justify-between items-baseline text-xs"><span class="font-semibold">${r.name}</span><span class="font-mono font-bold ${availCls}">${availTxt}</span></div><div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full ${r.avail < 0 ? 'bg-rose-500' : r.name === 'Loan' ? 'bg-amber-500' : 'bg-emerald-500'} rounded-full" style="width:${pct}%"></div></div><p class="text-[10px] text-slate-500 font-mono">Carry ${r.carry.toLocaleString()} + Bud ${r.budget.toLocaleString()} − Spent ${r.spent.toLocaleString()}${sweptTxt}</p>`;
+          rollRoot.appendChild(card);
+        });
 
         // Category % Doughnut Chart
         const catLabels = state.expenseCategories.map(c => c.name);
@@ -1369,8 +1641,8 @@
           data: {
             labels: catLabels,
             datasets: [
-              { label: 'Budget', data: state.expenseCategories.map(c => Math.round(c.budget * budgetMult)), backgroundColor: isDark ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.28)', borderRadius: 5 },
-              { label: 'Spent', data: catVals, backgroundColor: state.expenseCategories.map((c, i) => catVals[i] > c.budget * budgetMult && c.budget > 0 ? '#f43f5e' : '#10b981'), borderRadius: 5 }
+              { label: 'Base Budget', data: state.expenseCategories.map(c => Math.round(getCategoryBaseBudgetForMonth(c.name, state.activeMonth) * budgetMult)), backgroundColor: isDark ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.28)', borderRadius: 5 },
+              { label: 'Spent', data: catVals, backgroundColor: state.expenseCategories.map((c, i) => { const b = getCategoryBaseBudgetForMonth(c.name, state.activeMonth) * budgetMult; return catVals[i] > b && b > 0 ? '#f43f5e' : '#10b981'; }), borderRadius: 5 }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } }, scales: { x: { grid: { display: false }, ticks: { color: textColor, font: { size: 10 } } }, y: { grid: { color: gridColor }, ticks: { color: textColor, callback: v => (v / 1000) + 'k' } } } }
@@ -1388,19 +1660,6 @@
 
         populateTxForm();
 
-        // Editable Budgets
-        const bc = document.getElementById('budget-categories'); bc.innerHTML = '';
-        state.expenseCategories.forEach(c => {
-          const spent = money.expByCat[c.name] || 0;
-          const effBudget = Math.round(c.budget * budgetMult);
-          const rem = effBudget - spent;
-          const pct = effBudget > 0 ? Math.min(100, (spent / effBudget) * 100) : 0;
-          const row = document.createElement('div'); row.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 space-y-1';
-          row.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2 text-xs"><span class="font-semibold">${c.name}</span><div class="flex items-center gap-1"><span class="text-[10px] text-slate-500">Mo:</span><input type="number" step="5000" min="0" value="${c.budget}" class="budget-edit w-24 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-right font-semibold" /></div></div><div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full ${rem < 0 && effBudget > 0 ? 'bg-rose-500' : 'bg-emerald-500'} rounded-full" style="width:${pct}%"></div></div><div class="flex justify-between text-[11px] text-slate-500"><span>Spent: ${formatKs(spent)}</span><span>${rem >= 0 ? formatKs(rem) + ' left' : 'Over ' + formatKs(Math.abs(rem))}</span></div>`;
-          row.querySelector('.budget-edit').addEventListener('change', e => { c.budget = Math.max(0, parseInt(e.target.value, 10) || 0); saveState(); renderExpensesTab(); });
-          bc.appendChild(row);
-        });
-
         // Filter dropdown
         const fSel = document.getElementById('tx-filter-cat');
         const pf = fSel.value; fSel.innerHTML = '<option value="">All Categories</option>';
@@ -1414,16 +1673,16 @@
         const list = document.getElementById('tx-list'); list.innerHTML = '';
         if (!filtered.length) list.innerHTML = '<p class="text-slate-400 italic py-2 text-center">No entries found.</p>';
         else filtered.slice().reverse().forEach(t => {
-          const color = t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : t.type === 'expense' ? 'text-rose-600 dark:text-rose-400' : 'text-sky-600 dark:text-sky-400';
-          const prefix = t.type === 'income' ? '+' : t.type === 'expense' ? '-' : '⇄ ';
-          const title = t.type === 'transfer' ? `Transfer: ${t.account} → ${t.toAccount}` : `${t.category}${t.subCategory ? ' · ' + t.subCategory : ''}`;
+          const color = t.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : t.type === 'expense' ? 'text-rose-600 dark:text-rose-400' : t.type === 'saving' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-600 dark:text-slate-300';
+          const prefix = t.type === 'income' ? '+' : t.type === 'expense' ? '-' : t.type === 'saving' ? 'Saved ' : '⇄ ';
+          const title = t.type === 'transfer' ? `Transfer: ${t.account} → ${t.toAccount}` : t.type === 'saving' ? 'Saving' : `${t.category}${t.subCategory ? ' · ' + t.subCategory : ''}`;
           const item = document.createElement('div');
           item.className = 'flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60';
           item.innerHTML = `<div class="min-w-0"><p class="font-medium truncate">${title}${t.note ? ' — ' + t.note : ''}</p><p class="text-[10px] text-slate-500">${t.date} · ${t.account}</p></div><div class="flex items-center gap-2 shrink-0"><span class="font-bold ${color}">${prefix}${formatKs(t.amount)}</span><button type="button" class="edit-tx text-[11px] text-sky-500 font-semibold">Edit</button><button type="button" class="del-tx text-slate-400 hover:text-rose-500 font-bold">×</button></div>`;
           item.querySelector('.edit-tx').addEventListener('click', () => {
             editingTxId = t.id; state.txMode = t.type; populateTxForm();
-            if (t.type !== 'transfer') { document.getElementById('tx-category').value = t.category; populateTxForm(); if (t.type === 'expense') document.getElementById('tx-subcategory').value = t.subCategory || ''; }
-            else document.getElementById('tx-toaccount').value = t.toAccount;
+            if (t.type === 'income' || t.type === 'expense') { document.getElementById('tx-category').value = t.category; populateTxForm(); if (t.type === 'expense') document.getElementById('tx-subcategory').value = t.subCategory || ''; }
+            else if (t.type === 'transfer') document.getElementById('tx-toaccount').value = t.toAccount;
             document.getElementById('tx-account').value = t.account;
             document.getElementById('tx-amount').value = t.amount;
             document.getElementById('tx-note').value = t.note || '';
@@ -1541,7 +1800,7 @@
       document.getElementById('exp-month-select').addEventListener('change', e => { state.activeMonth = e.target.value; saveState(); renderAll(); });
       document.querySelectorAll('.txmode-btn').forEach(b => b.addEventListener('click', () => { state.txMode = b.dataset.txmode; editingTxId = null; document.getElementById('save-tx-btn').textContent = 'Save Entry'; document.getElementById('cancel-edit-tx').classList.add('hidden'); saveState(); populateTxForm(); }));
       document.getElementById('tx-category').addEventListener('change', () => populateTxForm());
-      document.querySelectorAll('.qa-btn').forEach(b => b.addEventListener('click', () => { const [cat, sub, note] = b.dataset.qa.split('|'); state.txMode = 'expense'; populateTxForm(); document.getElementById('tx-category').value = cat; populateTxForm(); document.getElementById('tx-subcategory').value = sub; document.getElementById('tx-note').value = note; document.getElementById('tx-amount').focus(); }));
+      document.querySelectorAll('.qa-btn').forEach(b => b.addEventListener('click', () => { const [cat, sub, note] = b.dataset.qa.split('|'); if (cat === '__SAVING__') { state.txMode = 'saving'; populateTxForm(); document.getElementById('tx-note').value = note; document.getElementById('tx-amount').focus(); return; } state.txMode = 'expense'; populateTxForm(); document.getElementById('tx-category').value = cat; populateTxForm(); document.getElementById('tx-subcategory').value = sub; document.getElementById('tx-note').value = note; document.getElementById('tx-amount').focus(); }));
       document.getElementById('cancel-edit-tx').addEventListener('click', () => { editingTxId = null; document.getElementById('tx-amount').value = ''; document.getElementById('tx-note').value = ''; document.getElementById('save-tx-btn').textContent = 'Save Entry'; document.getElementById('cancel-edit-tx').classList.add('hidden'); });
       document.getElementById('save-tx-btn').addEventListener('click', () => {
         const amt = parseInt(document.getElementById('tx-amount').value, 10);
@@ -1550,12 +1809,52 @@
         const account = document.getElementById('tx-account').value;
         const payload = { id: editingTxId || ('tx_' + Date.now()), type: state.txMode, date: state.activeDate, month: state.activeDate.slice(0, 7), account, amount: amt, note };
         if (state.txMode === 'transfer') { payload.toAccount = document.getElementById('tx-toaccount').value; if (payload.account === payload.toAccount) { showToast('Pick two different accounts'); return; } }
+        else if (state.txMode === 'saving') { payload.category = 'Saving'; payload.subCategory = ''; }
         else { payload.category = document.getElementById('tx-category').value; payload.subCategory = state.txMode === 'expense' ? document.getElementById('tx-subcategory').value : ''; if (state.txMode === 'expense') getDayLog(state.activeDate).tasks['t5'] = true; }
         if (editingTxId) { const idx = state.transactions.findIndex(x => x.id === editingTxId); if (idx >= 0) state.transactions[idx] = payload; editingTxId = null; document.getElementById('save-tx-btn').textContent = 'Save Entry'; document.getElementById('cancel-edit-tx').classList.add('hidden'); }
         else state.transactions.push(payload);
         document.getElementById('tx-amount').value = ''; document.getElementById('tx-note').value = '';
         saveState(); renderAll(); showToast(`Saved ${formatKs(amt)}`);
       });
+      // Move Rollover to Saving Modal
+      const sweepModal = document.getElementById('sweep-modal');
+      const sweepCatSel = document.getElementById('sweep-category');
+      const sweepAmtIn = document.getElementById('sweep-amount');
+      const fillSweepDefaultAmt = () => {
+        const rows = calcRolloverForMonth(state.activeMonth);
+        const r = rows.find(x => x.name === sweepCatSel.value);
+        sweepAmtIn.value = r && r.avail > 0 ? r.avail : '';
+      };
+      document.getElementById('open-sweep-modal').addEventListener('click', () => {
+        const pos = calcRolloverForMonth(state.activeMonth).filter(r => r.avail > 0);
+        if (!pos.length) { showToast('No positive rollover left to move'); return; }
+        sweepCatSel.innerHTML = '';
+        pos.forEach(r => {
+          const o = document.createElement('option');
+          o.value = r.name;
+          o.textContent = `${r.name} (+${formatKs(r.avail)})`;
+          sweepCatSel.appendChild(o);
+        });
+        fillSweepDefaultAmt();
+        sweepModal.classList.remove('hidden');
+      });
+      sweepCatSel.addEventListener('change', fillSweepDefaultAmt);
+      const closeSweep = () => sweepModal.classList.add('hidden');
+      document.getElementById('close-sweep-modal').addEventListener('click', closeSweep);
+      document.getElementById('cancel-sweep-btn').addEventListener('click', closeSweep);
+      document.getElementById('confirm-sweep-btn').addEventListener('click', () => {
+        const cat = sweepCatSel.value;
+        const amt = parseInt(sweepAmtIn.value, 10);
+        const pos = calcRolloverForMonth(state.activeMonth).find(r => r.name === cat);
+        if (!pos || !amt || amt <= 0) { showToast('Enter valid Ks amount'); return; }
+        if (amt > pos.avail) { showToast(`Max available: ${formatKs(pos.avail)}`); return; }
+        if (!Array.isArray(state.rolloverSweeps)) state.rolloverSweeps = [];
+        const rec = { id: 'sw_' + Date.now(), month: state.activeMonth, date: state.activeDate, category: cat, amount: amt, note: (document.getElementById('sweep-note').value || '').trim() };
+        state.rolloverSweeps.push(rec);
+        closeSweep(); saveState(); renderAll();
+        showToast(`Moved ${formatKs(amt)} to Saving`, () => { state.rolloverSweeps = state.rolloverSweeps.filter(x => x.id !== rec.id); saveState(); renderAll(); });
+      });
+
       document.getElementById('tx-search').addEventListener('input', () => renderExpensesTab());
       document.getElementById('tx-filter-cat').addEventListener('change', () => renderExpensesTab());
       document.getElementById('clear-range-tx').addEventListener('click', () => {
@@ -1572,40 +1871,185 @@
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `2027_expenses_${state.activeDate}.csv`; a.click(); showToast('CSV downloaded');
       });
 
-      // Add & Manage Modals
+      // Add, Manage & Edit Budget Modals
       const addModal = document.getElementById('add-modal'), addInput = document.getElementById('add-modal-input');
-      const openAdd = (t, title) => { pendingAddType = t; document.getElementById('add-modal-title').textContent = title; addInput.value = ''; addModal.classList.remove('hidden'); addInput.focus(); };
+      const addGroupWrap = document.getElementById('add-modal-group-wrap'), addGroupSel = document.getElementById('add-modal-group');
+      let pendingSubCatTarget = null;
+      const openAdd = (t, title, targetCat) => {
+        pendingAddType = t;
+        pendingSubCatTarget = targetCat || null;
+        document.getElementById('add-modal-title').textContent = title;
+        addInput.value = '';
+        if (t === 'acc') { addGroupWrap.classList.remove('hidden'); addGroupSel.value = 'Pay'; }
+        else addGroupWrap.classList.add('hidden');
+        addModal.classList.remove('hidden');
+        addInput.focus();
+      };
       document.getElementById('add-cat-btn').addEventListener('click', () => openAdd('cat', 'Add Category'));
       document.getElementById('add-subcat-btn').addEventListener('click', () => openAdd('subcat', 'Add Sub-Category'));
       document.getElementById('add-acc-btn').addEventListener('click', () => openAdd('acc', 'Add Account'));
       document.getElementById('add-modal-cancel').addEventListener('click', () => addModal.classList.add('hidden'));
       document.getElementById('add-modal-save').addEventListener('click', () => {
         const v = addInput.value.trim(); if (!v) return;
-        if (pendingAddType === 'cat') { if (state.txMode === 'income' && !state.incomeCategories.includes(v)) state.incomeCategories.push(v); else if (state.txMode === 'expense' && !state.expenseCategories.some(c => c.name === v)) state.expenseCategories.push({ name: v, subs: [], budget: 0 }); }
-        else if (pendingAddType === 'subcat') { const co = state.expenseCategories.find(c => c.name === document.getElementById('tx-category').value); if (co && !co.subs.includes(v)) co.subs.push(v); }
-        else if (pendingAddType === 'acc') { if (!state.accounts.some(a => a.name === v)) state.accounts.push({ name: v, group: 'Custom' }); }
-        addModal.classList.add('hidden'); saveState(); renderExpensesTab(); showToast(`Added "${v}"`);
+        if (pendingAddType === 'expcat') {
+          if (!state.expenseCategories.some(c => c.name === v)) state.expenseCategories.push({ name: v, subs: [], budget: 0 });
+        }
+        else if (pendingAddType === 'inccat') {
+          if (!state.incomeCategories.includes(v)) state.incomeCategories.push(v);
+        }
+        else if (pendingAddType === 'cat') {
+          if (state.txMode === 'income' && !state.incomeCategories.includes(v)) state.incomeCategories.push(v);
+          else if (!state.expenseCategories.some(c => c.name === v)) state.expenseCategories.push({ name: v, subs: [], budget: 0 });
+        }
+        else if (pendingAddType === 'subcat') {
+          const catName = pendingSubCatTarget || document.getElementById('tx-category').value;
+          const co = state.expenseCategories.find(c => c.name === catName);
+          if (co) {
+            if (!Array.isArray(co.subs)) co.subs = [];
+            if (!co.subs.includes(v)) co.subs.push(v);
+          }
+        }
+        else if (pendingAddType === 'acc') {
+          const grp = addGroupSel.value || 'Account';
+          if (!state.accounts.some(a => a.name === v)) state.accounts.push({ name: v, group: grp });
+        }
+        pendingSubCatTarget = null;
+        addModal.classList.add('hidden'); saveState(); renderExpensesTab();
+        if (!mModal.classList.contains('hidden')) renderManageModal();
+        showToast(`Added "${v}"`);
       });
 
       const mModal = document.getElementById('manage-modal');
-      document.getElementById('open-manage-modal').addEventListener('click', () => {
+      function renderManageModal() {
         const ml = document.getElementById('manage-list'); ml.innerHTML = '';
-        const sec = (title, items, onDel) => {
-          const d = document.createElement('div'); d.innerHTML = `<p class="font-bold text-slate-400 uppercase text-[10px] mb-1">${title}</p>`;
-          items.forEach((txt, i) => {
-            const r = document.createElement('div'); r.className = 'flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800';
-            r.innerHTML = `<span>${txt}</span><button type="button" class="text-rose-500 font-bold px-2">Delete</button>`;
-            r.querySelector('button').addEventListener('click', () => { onDel(i); saveState(); renderExpensesTab(); document.getElementById('open-manage-modal').click(); });
-            d.appendChild(r);
+
+        // Expense Categories with '+ Add' and deletable/addable Sub-Category chips
+        const expWrap = document.createElement('div');
+        const expHead = document.createElement('div');
+        expHead.className = 'flex items-center justify-between mb-1';
+        expHead.innerHTML = `<p class="font-bold text-slate-400 uppercase text-[10px]">Expense Categories &amp; Sub-Categories</p><button type="button" class="text-[11px] font-bold text-emerald-600">+ Add Category</button>`;
+        expHead.querySelector('button').addEventListener('click', () => openAdd('expcat', 'Add Expense Category'));
+        expWrap.appendChild(expHead);
+        state.expenseCategories.forEach((c, ci) => {
+          const box = document.createElement('div');
+          box.className = 'py-1.5 border-b border-slate-100 dark:border-slate-800 space-y-1.5';
+          const top = document.createElement('div');
+          top.className = 'flex justify-between items-center';
+          top.innerHTML = `<span class="font-semibold">${c.name}</span><button type="button" class="text-rose-500 font-bold px-2">Delete</button>`;
+          top.querySelector('button').addEventListener('click', () => { state.expenseCategories.splice(ci, 1); saveState(); renderExpensesTab(); renderManageModal(); });
+          box.appendChild(top);
+          const chips = document.createElement('div');
+          chips.className = 'flex flex-wrap gap-1 items-center';
+          (Array.isArray(c.subs) ? c.subs : []).forEach((sub, si) => {
+            const ch = document.createElement('span');
+            ch.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-200';
+            ch.innerHTML = `<span>${sub}</span><button type="button" aria-label="Delete ${sub}" class="text-rose-500 hover:text-rose-600 font-bold leading-none px-0.5">&times;</button>`;
+            ch.querySelector('button').addEventListener('click', () => {
+              c.subs.splice(si, 1);
+              saveState();
+              renderExpensesTab();
+              renderManageModal();
+            });
+            chips.appendChild(ch);
           });
-          ml.appendChild(d);
-        };
-        sec('Expense Categories', state.expenseCategories.map(c => c.name), i => state.expenseCategories.splice(i, 1));
-        sec('Income Categories', state.incomeCategories, i => state.incomeCategories.splice(i, 1));
-        sec('Accounts', state.accounts.map(a => a.name), i => state.accounts.splice(i, 1));
+          const addSubChip = document.createElement('button');
+          addSubChip.type = 'button';
+          addSubChip.className = 'inline-flex items-center justify-center px-2 py-0.5 rounded-full border border-dashed border-emerald-400 dark:border-emerald-600 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-[11px] font-bold leading-none';
+          addSubChip.textContent = '+';
+          addSubChip.setAttribute('aria-label', `Add sub-category to ${c.name}`);
+          addSubChip.addEventListener('click', () => openAdd('subcat', `Add Sub-Category (${c.name})`, c.name));
+          chips.appendChild(addSubChip);
+          box.appendChild(chips);
+          expWrap.appendChild(box);
+        });
+        ml.appendChild(expWrap);
+
+        // Income Categories with '+ Add'
+        const incWrap = document.createElement('div');
+        const incHead = document.createElement('div');
+        incHead.className = 'flex items-center justify-between mb-1';
+        incHead.innerHTML = `<p class="font-bold text-slate-400 uppercase text-[10px]">Income Categories</p><button type="button" class="text-[11px] font-bold text-emerald-600">+ Add Category</button>`;
+        incHead.querySelector('button').addEventListener('click', () => openAdd('inccat', 'Add Income Category'));
+        incWrap.appendChild(incHead);
+        state.incomeCategories.forEach((txt, i) => {
+          const r = document.createElement('div'); r.className = 'flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800';
+          r.innerHTML = `<span>${txt}</span><button type="button" class="text-rose-500 font-bold px-2">Delete</button>`;
+          r.querySelector('button').addEventListener('click', () => { state.incomeCategories.splice(i, 1); saveState(); renderExpensesTab(); renderManageModal(); });
+          incWrap.appendChild(r);
+        });
+        ml.appendChild(incWrap);
+
+        // Accounts with group badge + quick Add Account button
+        const accWrap = document.createElement('div');
+        const accHead = document.createElement('div');
+        accHead.className = 'flex items-center justify-between mb-1';
+        accHead.innerHTML = `<p class="font-bold text-slate-400 uppercase text-[10px]">Accounts</p><button type="button" class="text-[11px] font-bold text-emerald-600">+ Add Account</button>`;
+        accHead.querySelector('button').addEventListener('click', () => openAdd('acc', 'Add Account'));
+        accWrap.appendChild(accHead);
+        state.accounts.forEach((a, i) => {
+          const r = document.createElement('div'); r.className = 'flex justify-between items-center py-1 border-b border-slate-100 dark:border-slate-800';
+          const gLabel = a.group || 'Account';
+          r.innerHTML = `<span class="flex items-center gap-1.5"><span>${a.name}</span><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-semibold text-slate-500">${gLabel}</span></span><button type="button" class="text-rose-500 font-bold px-2">Delete</button>`;
+          r.querySelector('button').addEventListener('click', () => { state.accounts.splice(i, 1); saveState(); renderExpensesTab(); renderManageModal(); });
+          accWrap.appendChild(r);
+        });
+        ml.appendChild(accWrap);
+      }
+      document.getElementById('open-manage-modal').addEventListener('click', () => {
+        renderManageModal();
         mModal.classList.remove('hidden');
       });
       document.getElementById('close-manage-modal').addEventListener('click', () => mModal.classList.add('hidden'));
+
+      // Edit Monthly Budget Modal (per-month override)
+      const budModal = document.getElementById('budget-modal');
+      function updateBudgetModalTotal() {
+        let sum = 0;
+        budModal.querySelectorAll('.bud-ov-input').forEach(inp => { sum += Math.max(0, parseInt(inp.value, 10) || 0); });
+        document.getElementById('budget-modal-total').textContent = formatKs(sum);
+      }
+      function openBudgetModal() {
+        const m = state.activeMonth;
+        const mm = m.slice(5, 7), yy = m.slice(0, 4);
+        document.getElementById('budget-modal-title').textContent = `Edit ${MONTH_LABELS[mm] || mm} ${yy} Budget`;
+        const list = document.getElementById('budget-modal-list');
+        list.innerHTML = '';
+        state.expenseCategories.forEach(c => {
+          const curVal = getCategoryBaseBudgetForMonth(c.name, m);
+          const autoVal = getCategoryAutoBudgetForMonth(c.name, m);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800';
+          row.innerHTML = `<div class="min-w-0"><p class="font-semibold truncate">${c.name}</p><p class="text-[10px] text-slate-500">2027 Auto: ${formatKs(autoVal)}</p></div><input type="number" min="0" step="5000" data-cat="${c.name}" value="${curVal}" class="bud-ov-input w-28 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-right font-mono font-semibold" />`;
+          row.querySelector('input').addEventListener('input', updateBudgetModalTotal);
+          list.appendChild(row);
+        });
+        updateBudgetModalTotal();
+        budModal.classList.remove('hidden');
+      }
+      document.getElementById('open-budget-modal').addEventListener('click', openBudgetModal);
+      document.getElementById('close-budget-modal').addEventListener('click', () => budModal.classList.add('hidden'));
+      document.getElementById('cancel-budget-modal').addEventListener('click', () => budModal.classList.add('hidden'));
+      document.getElementById('reset-budget-auto-btn').addEventListener('click', () => {
+        if (state.budgetOverrides && state.budgetOverrides[state.activeMonth]) {
+          delete state.budgetOverrides[state.activeMonth];
+          saveState();
+        }
+        renderExpensesTab();
+        budModal.classList.add('hidden');
+        showToast('Reset to 2027 Auto budget');
+      });
+      document.getElementById('save-budget-modal').addEventListener('click', () => {
+        if (!state.budgetOverrides || typeof state.budgetOverrides !== 'object') state.budgetOverrides = {};
+        const ov = {};
+        budModal.querySelectorAll('.bud-ov-input').forEach(inp => {
+          ov[inp.dataset.cat] = Math.max(0, parseInt(inp.value, 10) || 0);
+        });
+        state.budgetOverrides[state.activeMonth] = ov;
+        saveState();
+        renderExpensesTab();
+        budModal.classList.add('hidden');
+        showToast(`Saved ${state.activeMonth} budget`);
+      });
 
       // Backup & Reset Modals
       const bModal = document.getElementById('backup-modal');
@@ -1658,6 +2102,21 @@
             addedTx++;
           }
         });
+        // Merge budgetChecks
+        out.budgetChecks = out.budgetChecks || {};
+        Object.keys(inc.budgetChecks || {}).forEach(m => {
+          out.budgetChecks[m] = Object.assign({}, inc.budgetChecks[m] || {}, out.budgetChecks[m] || {});
+          Object.keys(inc.budgetChecks[m] || {}).forEach(k => { if (inc.budgetChecks[m][k]) out.budgetChecks[m][k] = true; });
+        });
+        // Merge budgetOverrides (local month overrides take precedence)
+        out.budgetOverrides = out.budgetOverrides || {};
+        Object.keys(inc.budgetOverrides || {}).forEach(m => {
+          out.budgetOverrides[m] = Object.assign({}, inc.budgetOverrides[m] || {}, out.budgetOverrides[m] || {});
+        });
+        // Merge rolloverSweeps deduped by id
+        out.rolloverSweeps = out.rolloverSweeps || [];
+        const seenSw = new Set(out.rolloverSweeps.map(s => s.id));
+        (inc.rolloverSweeps || []).forEach(s => { if (s && s.id && !seenSw.has(s.id)) { out.rolloverSweeps.push(JSON.parse(JSON.stringify(s))); seenSw.add(s.id); } });
         // Merge weightHistory deduped by label|weight
         const seenW = new Set((out.weightHistory || []).map(w => `${w.label}|${w.weight}`));
         (inc.weightHistory || []).forEach(w => {
